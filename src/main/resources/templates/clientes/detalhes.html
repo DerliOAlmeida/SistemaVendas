@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Cliente - Sistema de Vendas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <strong>💼 Sistema de Vendas</strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/clientes">Clientes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/produtos">Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/vendas">Vendas</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <h2>👤 Detalhes do Cliente</h2>
+
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Nome:</strong>
+                                <p th:text="${cliente.nome}"></p>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>CPF:</strong>
+                                <p th:text="${cliente.cpf}"></p>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Email:</strong>
+                                <p th:text="${cliente.email}"></p>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Telefone:</strong>
+                                <p th:text="${cliente.telefone}"></p>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-12">
+                                <strong>Endereço:</strong>
+                                <p th:text="${cliente.endereco}"></p>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Cidade:</strong>
+                                <p th:text="${cliente.cidade}"></p>
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Estado:</strong>
+                                <p th:text="${cliente.estado}"></p>
+                            </div>
+                            <div class="col-md-3">
+                                <strong>CEP:</strong>
+                                <p th:text="${cliente.cep}"></p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <a class="btn btn-warning" th:href="@{/clientes/{id}/editar(id=${cliente.id})}">✏️ Editar</a>
+                                <a class="btn btn-danger" th:href="@{/clientes/{id}/excluir(id=${cliente.id})}" 
+                                   onclick="return confirm('Tem certeza que deseja excluir este cliente?');">🗑️ Excluir</a>
+                                <a href="/clientes" class="btn btn-secondary">← Voltar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <p>&copy; 2024 Sistema de Vendas - SENAC</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
